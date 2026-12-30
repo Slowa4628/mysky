@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy policy for My Sky — iOS app for astronomy and eclipses.">
-  <title>Privacy Policy — My Sky</title>
+  <meta name="description" content="Privacy policy for MySkyLabs (My Sky) — iOS planetarium, astronomy, dark-sky, and eclipse app.">
+  <title>Privacy Policy — MySkyLabs (My Sky)</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -140,7 +140,7 @@
     <header class="site">
       <div class="badge">Legal</div>
       <h1>Privacy Policy</h1>
-      <p class="meta">My Sky for iOS · Last updated April 8, 2026</p>
+      <p class="meta">MySkyLabs (My Sky) for iOS · Last updated December 30, 2026</p>
     </header>
 
     <nav class="legal-nav" aria-label="Legal documents">
@@ -151,69 +151,71 @@
 
     <article class="doc">
       <h2>Who this document is for</h2>
-      <p>This document explains what information may be involved when you use My Sky (the “App”), its widgets, and optional notification features if you turn them on. It covers what happens <strong>on your device</strong>, what is handled by <strong>Apple and subscription partners</strong>, and when the App makes <strong>requests to public space-weather data sources</strong>.</p>
-      <p>We aim to process only what is needed for the features you choose to use.</p>
+      <p>This document explains what information may be involved when you use MySkyLabs / My Sky (the “App”), including Planetarium 360°, the Bortle dark-sky module, Polygon 3D, Lunar Calendar, Space Weather, widgets, and optional local notifications. It describes what happens <strong>on your device</strong>, what is handled by <strong>Apple and subscription partners</strong>, and when the App connects directly to <strong>public scientific data sources</strong>.</p>
+      <p>We do not require user accounts and aim to process only what is strictly needed for the features you choose to use.</p>
 
       <h2>Infrastructure: no developer “cloud” for your content</h2>
-      <p>The developer of My Sky does <strong>not</strong> operate compute farms or databases that collect your App settings, chosen map location, Moon-phase results, eclipse schedules, UI preferences, or other <strong>content you create inside the App</strong>. There is <strong>no</strong> centralized repository on our side: processing runs on your <strong>iPhone or iPad</strong>, and data is stored in <strong>standard on-device storage</strong>. Where the main app and widget need shared data, iOS <strong>App Groups</strong> provide a <strong>protected local container on the same device</strong>—not an upload to us.</p>
-      <p><strong>All astronomical math runs on your device</strong>, including phases, rise/set, visibility, and <strong>finding and displaying solar and lunar eclipses</strong> for the dates and coordinates you provide. Coordinates, dates, and intermediate steps of those calculations are <strong>not sent</strong> to “our” remote service for recalculation—there is no such channel.</p>
-      <p>The <strong>typical network interactions</strong> that do not involve the developer’s own servers are:</p>
+      <p>The developer of My Sky does <strong>not</strong> operate accounts, tracking servers, or databases that collect your App settings, chosen map location, observation diary, Bortle saved places, Moon-phase results, Planetarium state, or eclipse schedules. Processing runs <strong>locally on your iPhone or iPad</strong>, and your preferences and journals stay in <strong>standard on-device storage</strong>. Where the main app and widget need shared data, iOS <strong>App Groups</strong> provide a <strong>protected local container on the same device</strong>—not an upload to us.</p>
+      <p><strong>Core astronomical math runs offline on your device</strong>, including Moon phases, rise/set times, 360° star and planet rendering, light-pollution estimates, and solar/lunar eclipse simulations. Your coordinates, dates, and diary notes are <strong>not sent</strong> to any developer server.</p>
+      <p>The <strong>external network connections</strong> that do not involve developer servers are:</p>
       <ol>
-        <li><strong>Apple</strong> — in-app purchases and subscriptions via the App Store, and entitlement checks under Apple’s rules.</li>
-        <li><strong>RevenueCat</strong> (if enabled in the build) — operational sync of subscription status and paywall content; see RevenueCat’s own data documentation. This is <strong>not</strong> storage of your astronomical tables on our machines.</li>
-        <li><strong>Public space-environment data providers</strong> — when you open relevant screens, the App may request, over HTTPS from your device, aggregated data from <strong>NOAA</strong> (including SWPC) and, where applicable, <strong>NASA</strong>: geomagnetic indices, events such as <strong>magnetic disturbances and storms</strong>, <strong>solar wind</strong> parameters, <strong>solar flares</strong>, as implemented in the current version. Requests go <strong>directly</strong>, not through the developer’s infrastructure; the API operator’s policies apply, including for <strong>IP addresses</strong> and connection metadata.</li>
+        <li><strong>Apple</strong> — App Store in-app purchases/subscriptions, optional Apple Maps / CLGeocoder time-zone lookup when selecting a new point on the map, and optional Apple WeatherKit / MapKit routing if used inside the Bortle planner.</li>
+        <li><strong>RevenueCat</strong> — operational synchronization of subscription status and paywall offerings; see RevenueCat’s privacy policy. This does <strong>not</strong> store your astronomical data or personal notes.</li>
+        <li><strong>Public space-weather providers</strong> — direct HTTPS requests from your device (and Large Pro widget) to <strong>NOAA SWPC / NCEI</strong> and <strong>GFZ Potsdam</strong> for public geomagnetic Kp indices, solar wind, solar flares, and historical space-weather archives. Location coordinates are <strong>never</strong> included in these requests.</li>
+        <li><strong>Optional public terrain &amp; comet datasets</strong> — only when you explicitly request satellite horizon terrain (<strong>Copernicus GLO-30</strong> via public AWS S3 and <strong>cdn.proj.org</strong> geoid tiles) or import comet orbital elements (<strong>Minor Planet Center</strong>). No user accounts, cookies, diary entries, or exact GPS tracks are transmitted; standard network metadata (such as IP address) is governed by those providers’ policies.</li>
+        <li><strong>Firebase Crashlytics (Google)</strong> — collects non-personal crash reports and diagnostic metadata (crash stack traces, device model, OS version, and app state at the time of a crash) strictly to diagnose and fix stability issues. Crash data is <strong>not linked to your identity</strong> and is never used for advertising or cross-app tracking.</li>
       </ol>
-      <p>In short, “we don’t use our servers for your content” means there is <strong>no developer-operated backend</strong> for user accounts or mirroring your App data. Online activity is limited to the external services above and their policies.</p>
 
       <h2>Categories of information</h2>
 
-      <h3>Location</h3>
-      <p>If you grant location access, iOS provides accuracy <strong>according to its own rules</strong> (approximate to precise). That supports sky calculations “for your place.” Without permission, some modes may rely on manual coordinates or work in a limited way, as implemented in the build.</p>
-      <p>Coordinates are <strong>not sent to the developer of My Sky</strong>; they remain in local storage and/or the App Group on your device.</p>
+      <h3>Location &amp; Compass</h3>
+      <p>If you grant location access, iOS provides coordinates to calculate accurate Moon phases, rise/set times, eclipse visibility, sky dome orientation, and nearby dark-sky conditions. Coordinates are <strong>not sent to the developer</strong> and remain on your device (and its local App Group for widgets). When you manually select a new point on the Bortle map, Apple’s <code>CLGeocoder</code> may resolve its local time zone when online. Compass heading and CoreMotion orientation are processed strictly on-device.</p>
 
       <h3>Choosing a place by name (bundled directory)</h3>
-      <p>If you pick a locality from a <strong>catalog bundled with the App</strong>, search and coordinate lookup happen <strong>on your device</strong>. The city list is <strong>shipped in the app binary</strong> (built from open data, including <strong>GeoNames</strong>; license and attribution may appear in About / licenses). <strong>City names and resulting coordinates are not sent</strong> to the developer of My Sky for “parsing” on our server—they are applied locally like manually entered coordinates.</p>
+      <p>Searching the built-in city directory (derived from open <strong>GeoNames</strong> data) happens <strong>100% locally on your device</strong>. City names and coordinates are never sent to a developer server.</p>
 
-      <h3>Paid features (Eclipse Pro and others)</h3>
-      <p>Access to paid capabilities may rely on <strong>product identifiers</strong>, <strong>subscription state</strong>, and related <strong>technical fields</strong> as defined by Apple and, when used, RevenueCat. Payments go through <strong>Apple</strong>; RevenueCat’s handling is described in RevenueCat’s official privacy policy.</p>
+      <h3>Apple Calendar &amp; Observation Diary</h3>
+      <p>My Sky includes an on-device observation diary and optional export to <strong>Apple Calendar</strong>:</p>
+      <ul>
+        <li>On <strong>iOS 17 and later</strong>, My Sky opens Apple’s system out-of-process Calendar editor (<code>EKEventEditViewController</code>) so you can review and add an event <strong>without granting My Sky permission to read your existing calendar events</strong>.</li>
+        <li>On <strong>iOS 16</strong>, iOS requires calendar permission to save a new event; My Sky <strong>does not read, scan, or collect</strong> your calendar events.</li>
+        <li>You control where each entry goes: <em>My Sky only</em> (stays locally on device), <em>Apple Calendar only</em>, or <em>Both</em> (your private note stays in My Sky while only the event title and time are passed to Apple Calendar).</li>
+      </ul>
 
-      <h3>Push notifications</h3>
-      <p>If you enable notifications, the system issues a <strong>delivery token</strong> used by Apple to deliver reminders and events supported by the App.</p>
+      <h3>Camera (AR Moon, AR Planets &amp; Planetarium 360° AR)</h3>
+      <p>Camera access is requested only if you open an Augmented Reality mode (AR Supernova 3D models or the Planetarium 360° AR sky viewfinder). Camera frames are processed <strong>strictly in real time on your device</strong> to render AR overlays. My Sky does <strong>not</strong> record, store, or upload camera video or images.</p>
+
+      <h3>Photo Library (Custom 360° Horizon Panorama)</h3>
+      <p>If you choose a custom horizon panorama image in Planetarium 360°, iOS’s privacy-preserving system photo picker (<code>PhotosPicker</code>) provides only the single image you select, which is stored locally on your device.</p>
+
+      <h3>Paid features (Eclipse Pro)</h3>
+      <p>Subscriptions and lifetime unlocks (<strong>Eclipse Pro</strong>) are processed by <strong>Apple</strong> and synchronized with <strong>RevenueCat</strong> using technical purchase identifiers and entitlement status. We do not receive your payment card details.</p>
+
+      <h3>Notifications</h3>
+      <p>All lunar phase, eclipse, space-weather, and dark-sky reminders are scheduled <strong>locally on your device</strong> via Apple’s <code>UserNotifications</code> framework without developer push-notification servers.</p>
 
       <h3>Stability and crash reports</h3>
-      <p><strong>Crash logs</strong>, <strong>device model</strong>, and <strong>OS version</strong> may be processed if you submit a report or if you opt in to developer diagnostics in iOS settings. The goal is to fix defects.</p>
+      <p>MySkyLabs uses <strong>Firebase Crashlytics</strong> (and optional Apple developer diagnostics if enabled in iOS settings) to collect anonymous crash traces, device model, and OS version. This information is not linked to your identity and is used solely to diagnose and fix defects.</p>
 
-      <h3>Advertising and IDFA</h3>
-      <p>As of the document date above, the App <strong>does not show ads</strong> and <strong>does not use the advertising identifier (IDFA) for ad targeting</strong>. If that changes, this document will be updated and iOS may request separate permission where required.</p>
-
-      <h3>Space weather (NOAA / NASA, etc.)</h3>
-      <p>Screens that load <strong>public</strong> near-Earth environment indicators connect <strong>directly</strong> to endpoints such as <strong>services.swpc.noaa.gov</strong> and, when applicable, <strong>NASA</strong> portals. This is not building a personal profile: the App requests <strong>general indices and event feeds</strong>. The developer of My Sky does <strong>not</strong> receive your astronomical calculation data through that channel; the API operator may process <strong>network metadata</strong> under its own policies.</p>
+      <h3>Advertising and Tracking (IDFA)</h3>
+      <p>My Sky <strong>does not display third-party ads</strong>, <strong>does not sell personal data</strong>, and <strong>does not track you across apps or websites</strong> (<code>NSPrivacyTracking = false</code>, no IDFA usage).</p>
 
       <h2>Permissions in iOS Settings</h2>
-      <p>The App may request <strong>location</strong> (see above), <strong>notifications</strong> (see above), and <strong>Calendar</strong>—only if that integration exists in your build and you confirm the system prompt. You can <strong>revoke</strong> any permission at any time in the Settings app.</p>
-
-      <h2>Organizations other than the developer</h2>
-      <p>We do <strong>not</strong> maintain a warehouse of your App content on our side (see the beginning of this document). Third parties may process data as follows:</p>
-      <ul>
-        <li><strong>Apple</strong> — App Store, subscriptions, iOS infrastructure.</li>
-        <li><strong>RevenueCat</strong> — when enabled, subscription accounting on their systems.</li>
-        <li><strong>Public space-weather API operators</strong> — NOAA, NASA, and similar; see the space weather section.</li>
-      </ul>
-      <p>We do <strong>not sell</strong> personal data as a commodity and do <strong>not</strong> mirror your App’s contents on a separate developer server.</p>
+      <p>Depending on the features you choose, iOS may ask for <strong>Location</strong>, <strong>Camera</strong> (AR), <strong>Notifications</strong>, or <strong>Calendar</strong> (iOS 16). You can review or revoke any permission at any time in the iOS Settings app.</p>
 
       <h2>Retention and security</h2>
-      <p>Astronomical calculation results (<strong>including eclipse logic</strong>), preferences, and derived files stay <strong>on your device by default</strong>; <strong>no developer server</strong> is used for that. Security relies on iOS mechanisms. Do not enter highly sensitive information in fields not meant for it. After you delete the App, data is usually erased with it (subject to any iOS-level retention rules).</p>
+      <p>Your settings, saved Bortle locations, terrain cache, and observation diary remain on your device under standard iOS file protection. Deleting the App removes its local data (subject to standard iOS backup/retention settings). You can also clear cached terrain tiles or export/delete journal entries directly inside the App.</p>
 
       <h2>Children</h2>
-      <p>The product is not designed to knowingly collect data from children below the age where parental or user consent is required under local law. If you believe data was shared without a proper basis, contact <strong>mysky.app@tutamail.com</strong>.</p>
+      <p>My Sky does not knowingly collect personal data from children. If you believe data was shared without proper basis, contact <strong>mysky.app@tutamail.com</strong>.</p>
 
       <h2>Changes to this document</h2>
-      <p>This text may change; the date at the top reflects the last material update. Check the version linked from the App Store listing and/or inside the App.</p>
+      <p>This policy may be updated as the App evolves; the date at the top reflects the latest revision.</p>
 
       <h2>Contact</h2>
       <p>Privacy questions: <strong>mysky.app@tutamail.com</strong></p>
 
-      <p class="footnote">The App and this document may be updated over time. For serious or disputed legal questions in your country, consider consulting a qualified professional.</p>
+      <p class="footnote">The App and this document may be updated over time. For formal legal questions in your jurisdiction, consult a qualified professional.</p>
     </article>
 
     <footer class="site">
